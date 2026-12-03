@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dugtong — logo system</title>
+<style>
+  /* ───────── Tweak the whole system here ───────── */
+  :root {
+    --green:      #2F4A3A;  /* primary: deep forest green          */
+    --terracotta: #C4693D;  /* secondary: the splice / joint only  */
+    --paper:      #F5F1EA;  /* background: off-white                */
+    --black:      #000000;
+    --white:      #FFFFFF;
+    --stroke:     8;        /* loop stroke weight, in 100-unit grid */
+    --font: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+    /* What the mark draws with. Each variant below just re-points these. */
+    --mark:   var(--green);
+    --accent: var(--terracotta);
+    --ink:    var(--green);   /* wordmark colour */
+  }
+
+  /* Mark styling (applies inside the <symbol>, resolved per <use>) */
+  .loop  { fill: none; stroke: var(--mark);   stroke-width: var(--stroke); stroke-linecap: round; }
+  .joint { fill: none; stroke: var(--accent); stroke-width: var(--stroke); stroke-linecap: round; }
+  .word  { fill: var(--ink); font-family: var(--font); font-weight: 500; letter-spacing: .14em; }
+
+  /* Colour variants */
+  .mono     { --mark: var(--black); --accent: var(--black); --ink: var(--black); }
+  .reversed { --mark: var(--white); --accent: var(--white); --ink: var(--white); }
+  .reversed-accent { --mark: var(--white); --accent: var(--terracotta); --ink: var(--white); }
+
+  /* ───────── Preview page ───────── */
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 48px 24px 80px; background: var(--paper); color: var(--green);
+         font: 14px/1.5 var(--font); }
+  main { max-width: 960px; margin: 0 auto; display: grid; gap: 24px; }
+  h1 { font-weight: 500; letter-spacing: .14em; margin: 0; font-size: 18px; }
+  header p { margin: 4px 0 24px; opacity: .7; max-width: 60ch; }
+  section { background: #fff; border: 1px solid #e4ddd0; border-radius: 12px; padding: 28px; }
+  section.dark { background: var(--green); border-color: var(--green); color: var(--white); }
+  section h2 { margin: 0 0 20px; font-size: 12px; font-weight: 600; letter-spacing: .12em;
+               text-transform: uppercase; opacity: .6; }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: 40px; }
+  svg { display: block; }
+  .sizes figure { margin: 0; display: grid; justify-items: center; gap: 8px; }
+  .sizes figcaption { font-size: 11px; opacity: .6; }
+  .grid-demo { background-image: linear-gradient(#0001 1px, transparent 1px),
+               linear-gradient(90deg, #0001 1px, transparent 1px);
+               background-size: 10% 10%; outline: 1px solid #0002; }
+</style>
+</head>
+<body>
+
+<!-- ═════════ The mark, defined once ═════════
+     Geometry (100×100 grid, 180° rotational symmetry about 50,50):
+     two arcs of radius 34 whose centres sit 6 units either side of the
+     middle (56,50 and 44,50). Each arc therefore runs on the OUTER track
+     at one joint and the INNER track at the other, so at both joints the
+     two ends slide past each other side by side: a lap splice, with a
+     4-unit gap between strokes so they read as two pieces made one. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="dugtong-mark" viewBox="0 0 100 100">
+    <!-- Strand A: the upper piece (centre 56,50). Starts inside the left
+         joint, arches over the top, and ends outside the right joint,
+         overshooting the horizontal by 30° on each side. -->
+    <path class="loop" d="M26.56 67 A34 34 0 1 1 85.44 67"/>
+    <!-- Strand B: the lower piece, strand A rotated 180° (centre 44,50).
+         Starts inside the right joint, swings under the bottom, and ends
+         outside the left joint. -->
+    <path class="loop" d="M73.44 33 A34 34 0 1 1 14.56 33"/>
+    <!-- The splice (accent): at each joint, the end that tucks INSIDE the
+         other strand, its last 30° of arc, drawn over the strand in terracotta.
+         This is where the material is joined and given new life.
+         Subpath 1: right joint, B's inner tail (78,50 → its tip).
+         Subpath 2: left joint, A's inner tail (22,50 → its tip). -->
+    <path class="joint" d="M78 50 A34 34 0 0 0 73.44 33
+                           M22 50 A34 34 0 0 0 26.56 67"/>
+  </symbol>
+</svg>
+
+<main>
+  <header>
+    <h1>dugtong</h1>
+    <p>To join, splice, extend. Two open arcs overlap at both ends and close into one loop:
+       nothing is discarded, it is reconnected. Every colour and the stroke weight live in the
+       CSS variables at the top of this file.</p>
+  </header>
+
+  <!-- 1. Icon mark only -->
+  <section>
+    <h2>1 · Icon mark</h2>
+    <div class="row">
+      <svg width="200" height="200" role="img" aria-label="dugtong mark"><use href="#dugtong-mark"/></svg>
+      <svg width="200" height="200" class="grid-demo" aria-hidden="true"><use href="#dugtong-mark"/></svg>
+    </div>
+  </section>
+
+  <!-- 2. Horizontal lockup: mark at 0–100, wordmark sits on the mark's centre line -->
+  <section>
+    <h2>2 · Horizontal lockup</h2>
+    <svg width="440" height="110" viewBox="0 0 400 100" role="img" aria-label="dugtong">
+      <use href="#dugtong-mark" width="100" height="100"/>
+      <text class="word" x="124" y="61" font-size="40">dugtong</text>
+    </svg>
+  </section>
+
+  <!-- 3. Stacked lockup: mark above, wordmark centred below -->
+  <section>
+    <h2>3 · Stacked lockup</h2>
+    <svg width="240" height="240" viewBox="0 0 200 200" role="img" aria-label="dugtong">
+      <use href="#dugtong-mark" x="45" y="10" width="110" height="110"/>
+      <!-- trailing letter-spacing is offset by nudging x right by half a gap -->
+      <text class="word" x="103" y="170" font-size="30" text-anchor="middle">dugtong</text>
+    </svg>
+  </section>
+
+  <!-- 4. One colour, black -->
+  <section class="mono">
+    <h2>4 · One colour (black)</h2>
+    <div class="row">
+      <svg width="120" height="120"><use href="#dugtong-mark"/></svg>
+      <svg width="400" height="100" viewBox="0 0 400 100" role="img" aria-label="dugtong">
+        <use href="#dugtong-mark" width="100" height="100"/>
+        <text class="word" x="124" y="61" font-size="40">dugtong</text>
+      </svg>
+    </div>
+  </section>
+
+  <!-- 5. Reversed on forest green (all white, and white + terracotta joint) -->
+  <section class="dark">
+    <h2>5 · Reversed</h2>
+    <div class="row">
+      <svg class="reversed" width="400" height="100" viewBox="0 0 400 100" role="img" aria-label="dugtong">
+        <use href="#dugtong-mark" width="100" height="100"/>
+        <text class="word" x="124" y="61" font-size="40">dugtong</text>
+      </svg>
+      <svg class="reversed-accent" width="120" height="120"><use href="#dugtong-mark"/></svg>
+      <svg class="reversed" width="120" height="120"><use href="#dugtong-mark"/></svg>
+    </div>
+  </section>
+
+  <!-- 6. Small-size test -->
+  <section>
+    <h2>6 · Small sizes</h2>
+    <div class="row sizes">
+      <figure><svg width="16" height="16"><use href="#dugtong-mark"/></svg><figcaption>16</figcaption></figure>
+      <figure><svg width="32" height="32"><use href="#dugtong-mark"/></svg><figcaption>32</figcaption></figure>
+      <figure><svg width="64" height="64"><use href="#dugtong-mark"/></svg><figcaption>64</figcaption></figure>
+      <figure><svg width="128" height="128"><use href="#dugtong-mark"/></svg><figcaption>128</figcaption></figure>
+      <figure class="mono"><svg width="16" height="16"><use href="#dugtong-mark"/></svg><figcaption>16 mono</figcaption></figure>
+      <figure class="mono"><svg width="32" height="32"><use href="#dugtong-mark"/></svg><figcaption>32 mono</figcaption></figure>
+    </div>
+  </section>
+</main>
+</body>
+</html>
