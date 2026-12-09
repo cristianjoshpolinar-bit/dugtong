@@ -70,7 +70,7 @@ export default function HomePage() {
         </div>
       )}
 
-      <div className="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
+      <div className="grid gap-6 xl:grid-cols-[1.4fr_1fr]">
         <div className="min-w-0 space-y-6">
           {/* Hero: next collection */}
           <section className="relative overflow-hidden rounded-[28px] bg-mesh p-5 text-white shadow-[0_24px_48px_-24px_rgb(10_46_24/0.8)] md:p-7" aria-label={t('nextCollection')}>
@@ -250,11 +250,11 @@ export default function HomePage() {
       {/* Learn */}
       <section>
         <SectionTitle title={t('latestIEC')} icon={BookOpen} action={<Link to="/learn" className="inline-flex min-h-9 items-center text-xs font-semibold text-forest-700">{t('seeAll')} <ChevronRight className="size-3.5" aria-hidden /></Link>} />
-        <div className="scrollbar-none -mx-4 flex snap-x gap-3 overflow-x-auto px-4 pb-2 md:mx-0 md:grid md:grid-cols-4 md:px-0">
+        <div className="scrollbar-none -mx-4 flex snap-x gap-3 overflow-x-auto px-4 pb-2 md:mx-0 md:px-0 xl:grid xl:grid-cols-4">
           {iec.map((m) => {
             const I = m.wasteType ? WASTE_ICON[m.wasteType] : BookOpen
             return (
-              <Link key={m.id} to={`/learn/${m.id}`} className="lift w-64 shrink-0 snap-start overflow-hidden rounded-2xl border border-forest-950/[0.06] bg-white shadow-[var(--shadow-soft)] md:w-auto">
+              <Link key={m.id} to={`/learn/${m.id}`} className="lift w-64 shrink-0 snap-start overflow-hidden rounded-2xl border border-forest-950/[0.06] bg-white shadow-[var(--shadow-soft)] xl:w-auto">
                 <div className={cx('relative flex h-24 items-end bg-gradient-to-br p-4', m.wasteType ? IEC_TONE[m.wasteType] : 'from-forest-700 to-forest-950')}>
                   <I className="absolute right-3 top-3 size-12 text-white/20" aria-hidden />
                   <span className="rounded-full bg-white/20 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white backdrop-blur">{m.category}</span>

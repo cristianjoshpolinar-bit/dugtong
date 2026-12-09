@@ -128,7 +128,7 @@ export default function Properties() {
         </>
       } />
 
-      <div className="mb-5 grid grid-cols-2 gap-3 md:grid-cols-4">
+      <div className="mb-5 grid grid-cols-2 gap-3 xl:grid-cols-4">
         <Stat label="Properties" value={props.length} icon={Building2} />
         <Stat label="Cards updated this month" value={`${updated}/${props.length}`} icon={CalendarCheck} tone={updated === props.length ? 'forest' : 'gold'} />
         <Stat label="Passing 2 consecutive inspections" value={`${compliant}/${props.length}`} icon={ShieldCheck} />
@@ -136,7 +136,7 @@ export default function Properties() {
       </div>
 
       {props.length === 0 ? <Card><EmptyState icon={Building2} title="No properties yet" body="Add your boarding house, apartment, or transient rooms to start its digital waste card." action={<Button icon={Plus} onClick={() => setAddOpen(true)}>Add property</Button>} /></Card> : (
-        <div className="grid gap-5 lg:grid-cols-[280px_1fr]">
+        <div className="grid gap-5 xl:grid-cols-[280px_1fr]">
           <div className="space-y-2">
             {props.map((p) => {
               const s = cardStatus(p)

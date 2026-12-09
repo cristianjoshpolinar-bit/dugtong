@@ -103,7 +103,7 @@ export default function Champion() {
               <button onClick={() => setChanging(true)} className="mt-1 inline-flex min-h-9 items-center text-xs font-semibold text-forest-700 underline-offset-2 hover:underline">Change collection point</button>
             </div>
           </Card>
-          <div className="grid gap-5 lg:grid-cols-[1fr_1fr]">
+          <div className="grid gap-5 xl:grid-cols-[1fr_1fr]">
             <div className="min-w-0 space-y-5">
               <div className="grid grid-cols-3 gap-3">
                 <Card className="p-4 text-center"><p className="text-[11px] text-gray-500">Verified points</p><p className="font-display text-3xl font-bold text-forest-950">{comp.points}</p></Card>

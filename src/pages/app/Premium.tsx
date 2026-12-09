@@ -63,7 +63,7 @@ export default function Premium() {
         <Segmented value={billing} onChange={setBilling} options={[{ value: 'monthly', label: 'Monthly' }, { value: 'annual', label: <span>Annual <span className="text-green-700">· 2 months free</span></span> }]} />
       </div>
 
-      <div className="grid gap-4 md:grid-cols-3">
+      <div className="grid gap-4 xl:grid-cols-3">
         {db.plans.map((p) => {
           const price = billing === 'monthly' ? p.monthly : p.annual
           const isCurrent = current === p.id

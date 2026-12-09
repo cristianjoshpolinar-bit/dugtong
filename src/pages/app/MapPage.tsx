@@ -105,7 +105,7 @@ export default function MapPage() {
           <p>Markers with dashed routes and faded pins are <b>illustrative demonstration data</b>, not verified facility locations or routes. Official Project DUGTONG GIS data will appear here once uploaded (GeoJSON) by an administrator.</p>
         </div>
       )}
-      <div className="grid gap-4 lg:grid-cols-[1fr_260px]">
+      <div className="grid gap-4 xl:grid-cols-[1fr_260px]">
         <div className="relative overflow-hidden rounded-2xl border border-sage-200 shadow-sm">
           <MapView features={features} routes={routes} incidents={incidents} layers={db.layers.filter((l) => l.verified || showDemo)} flyTo={fly} me={me} className="h-[calc(100dvh-380px)] min-h-[340px] w-full md:h-[620px]" />
           {/* search */}
@@ -126,11 +126,11 @@ export default function MapPage() {
           </div>
           <div className="absolute right-3 top-3 z-[400] flex flex-col gap-2">
             <button onClick={locate} aria-label="Show my location" className={cx('flex size-10 items-center justify-center rounded-xl bg-white text-forest-900 shadow-md', locating && 'animate-pulse')}><Crosshair className="size-5" /></button>
-            <button onClick={() => setPanel(!panel)} aria-label="Map filters" className="flex size-10 items-center justify-center rounded-xl bg-white text-forest-900 shadow-md lg:hidden"><Layers className="size-5" /></button>
+            <button onClick={() => setPanel(!panel)} aria-label="Map filters" className="flex size-10 items-center justify-center rounded-xl bg-white text-forest-900 shadow-md xl:hidden"><Layers className="size-5" /></button>
           </div>
-          {panel && <div className="absolute bottom-3 left-3 right-3 z-[400] animate-fade-up rounded-2xl bg-white p-3 shadow-xl lg:hidden">{filterList}</div>}
+          {panel && <div className="absolute bottom-3 left-3 right-3 z-[400] animate-fade-up rounded-2xl bg-white p-3 shadow-xl xl:hidden">{filterList}</div>}
         </div>
-        <div className="hidden space-y-4 lg:block">
+        <div className="hidden space-y-4 xl:block">
           <Card className="p-3">
             <p className="mb-2 px-2 text-xs font-bold uppercase tracking-wider text-sage-500">Map layers</p>
             {filterList}

@@ -60,7 +60,7 @@ export default function Business() {
 
       {!data ? <Card><EmptyState icon={BarChart3} title="Choose your market collection point" body="Analytics use the verified inspection records of the market collection point you use." action={<Link to="/champion"><Button>Go to Collection Champion</Button></Link>} /></Card> : (
         <div className="space-y-5">
-          <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+          <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
             <Stat label="Verified points" value={comp?.points ?? 0} icon={Trophy} tone="gold" />
             <Stat label="Overall rank" value={`#${data.rank ?? '—'}`} sub={`of ${data.total} collection points`} />
             <Stat label="Inspection pass rate" value={`${data.passRate}%`} sub={`All points avg ${data.marketRate}%`} icon={CheckCircle2} />

@@ -97,7 +97,7 @@ export default function SchedulePage() {
     <div className="mx-auto max-w-6xl">
       <PageHeader title="Collection Schedule" icon={CalendarDays} subtitle="Waste collection days and times by purok." actions={user?.role === 'admin' && <Link to="/console/schedules"><Button variant="outline" size="sm" icon={Settings2}>Manage schedules</Button></Link>} />
 
-      <div className="grid gap-4 lg:grid-cols-[1fr_300px]">
+      <div className="grid gap-4 2xl:grid-cols-[1fr_300px]">
         <div className="min-w-0 space-y-4">
           <Card className="flex flex-wrap items-center gap-3 p-3">
             <Select value={filter} onChange={(e) => setFilter(e.target.value)} className="h-10 w-auto min-w-40" aria-label="Filter by purok">
@@ -136,18 +136,18 @@ export default function SchedulePage() {
           )}
 
           {view === 'week' && (
-            <div className="grid gap-2 md:grid-cols-7">
+            <div className="@container"><div className="grid gap-2 @4xl:grid-cols-7">
               {Array.from({ length: 7 }, (_, i) => {
                 const d = addDays(weekStart, i)
                 const key = ymd(d)
                 const items = byDay.get(key) ?? []
                 return (
-                  <div key={key} className={cx('rounded-2xl border p-2.5 md:min-h-56', key === today ? 'border-forest-700 bg-forest-50/60' : 'border-sage-200 bg-white/60')}>
-                    <p className={cx('mb-2 text-xs font-bold', key === today ? 'text-forest-900' : 'text-gray-500')}>{DAY_SHORT[i]} <span className="font-display text-base">{d.getDate()}</span> {key === today && <span className="ml-1 rounded bg-forest-900 px-1 text-[9px] text-white">TODAY</span>}</p>
-                    <div className="space-y-1.5">
+                  <div key={key} className={cx('flex min-w-0 gap-3 rounded-2xl border p-2.5 @4xl:block @4xl:min-h-56', key === today ? 'border-forest-700 bg-forest-50/60' : 'border-sage-200 bg-white/60')}>
+                    <p className={cx('w-16 shrink-0 text-xs font-bold @4xl:mb-2 @4xl:w-auto', key === today ? 'text-forest-900' : 'text-gray-500')}>{DAY_SHORT[i]} <span className="font-display text-base">{d.getDate()}</span> {key === today && <span className="ml-1 rounded bg-forest-900 px-1 text-[9px] text-white">TODAY</span>}</p>
+                    <div className="flex min-w-0 flex-1 flex-wrap gap-1.5 @4xl:block @4xl:space-y-1.5">
                       {items.length === 0 && <p className="text-[11px] text-gray-400">No collection</p>}
                       {items.map((o) => (
-                        <div key={o.key} className={cx('rounded-lg p-2 text-[11px]', WASTE[o.schedule.wasteType].bg, o.status === 'Cancelled' && 'line-through opacity-60')}>
+                        <div key={o.key} className={cx('min-w-0 break-words rounded-lg p-2 text-[11px] max-@4xl:min-w-36 max-@4xl:flex-1', WASTE[o.schedule.wasteType].bg, o.status === 'Cancelled' && 'line-through opacity-60')}>
                           <p className={cx('font-semibold', WASTE[o.schedule.wasteType].text)}>{WASTE[o.schedule.wasteType].en}</p>
                           <p className="text-gray-600">{fmtTime(o.schedule.startTime)} · {o.schedule.authority === 'CENRO Davao City' ? 'CENRO' : 'Barangay'}</p>
                           {o.status !== 'Scheduled' && <p className="mt-0.5 font-semibold text-gray-700">{o.status}</p>}
@@ -157,7 +157,7 @@ export default function SchedulePage() {
                   </div>
                 )
               })}
-            </div>
+            </div></div>
           )}
 
           {view === 'month' && (
